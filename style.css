@@ -1713,3 +1713,67 @@ footer {
         width: 100%;
     }
 }
+
+/* ==========================================================================
+   PRINT (for A4 printouts / save-as-PDF)
+   ========================================================================== */
+@media print {
+
+    /* always print in light colors, even if the site is set to dark mode */
+    :root,
+    [data-theme="dark"] {
+        --bg: #ffffff;
+        --bg-alt: #ffffff;
+        --surface: #ffffff;
+        --surface-2: #f2f2f4;
+        --text: #14151a;
+        --text-dim: #55585f;
+        --border: #dcdde1;
+        --shadow: none;
+        --shadow-lg: none;
+    }
+
+    /* hide anything that only makes sense on screen */
+    .theme-toggle,
+    .nav-toggle,
+    .mini-cart,
+    .toast,
+    .modal-overlay,
+    .product-wish,
+    .marquee-wrap {
+        display: none !important;
+    }
+
+    body {
+        background: #fff;
+    }
+
+    .navbar {
+        position: static;
+        backdrop-filter: none;
+        box-shadow: none;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 50px 0;
+    }
+
+    section {
+        padding: 40px 0;
+    }
+
+    /* don't let a card get sliced in half across a page break */
+    .product-card,
+    .cart-item,
+    .form-card,
+    .category-card,
+    .summary-box {
+        page-break-inside: avoid;
+    }
+
+    /* Chrome adds this after every link by default when printing - turn it off */
+    a[href]::after {
+        content: none !important;
+    }
+}

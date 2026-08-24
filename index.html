@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STRYDE - Premium Sneakers</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">STRYDE<span>.</span></a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="products.html">Shop</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="payment.html">Checkout</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <span class="knob">🌙</span>
+                </button>
+                <div class="cart-dropdown">
+                    <button class="cart-link" aria-label="Cart" onclick="toggleMiniCart(event)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                        <span class="cart-badge">0</span>
+                    </button>
+                    <div class="mini-cart" id="miniCart"></div>
+                </div>
+                <button class="nav-toggle" id="navToggle" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- hero -->
+    <header class="hero">
+        <div class="container">
+            <div class="hero-text">
+                <div class="hero-eyebrow"><span class="dot"></span> New Drop &middot; Limited Stock</div>
+                <h1>Step into <span class="accent">your</span><br><span class="outline">next</span> favorite pair</h1>
+                <p>Curated sneakers from the brands you trust. Fresh drops every week, sizes for everyone, delivered to
+                    your door.</p>
+                <div class="hero-actions">
+                    <a href="products.html" class="btn btn-primary">Shop Collection</a>
+                    <a href="#featured" class="btn btn-outline">See What's New</a>
+                </div>
+                <div class="hero-stats">
+                    <div><strong>12K+</strong><span>Happy Customers</span></div>
+                    <div><strong>50+</strong><span>Brands</span></div>
+                    <div><strong>4.9★</strong><span>Average Rating</span></div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="glow"></div>
+                <img src="https://images.unsplash.com/photo-1543508282-6319a3e2621f?w=800&q=80" alt="Featured sneaker"
+                    onerror="this.style.display='none'">
+            </div>
+        </div>
+    </header>
+
+    <!-- brand marquee -->
+    <div class="marquee-wrap">
+        <div class="marquee">
+            <span>NIKE</span><span>ADIDAS</span><span>PUMA</span><span>CONVERSE</span><span>VANS</span><span>REEBOK</span><span>ASICS</span><span>NEW
+                BALANCE</span>
+            <span>NIKE</span><span>ADIDAS</span><span>PUMA</span><span>CONVERSE</span><span>VANS</span><span>REEBOK</span><span>ASICS</span><span>NEW
+                BALANCE</span>
+        </div>
+    </div>
+
+    <!-- categories -->
+    <section>
+        <div class="container">
+            <div class="section-head reveal">
+                <div>
+                    <span class="eyebrow-label">Browse</span>
+                    <h2>Shop by category</h2>
+                </div>
+                <p>From track to street - find the pair built for how you move.</p>
+            </div>
+
+            <div class="category-grid">
+                <a class="category-card reveal" href="products.html?category=running">
+                    <img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?w=500&q=80" alt="Running"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                    <div class="media-fallback"
+                        style="display:none; background:color-mix(in srgb, var(--accent) 20%, var(--surface-2)); font-size:3rem;">
+                        🏃</div>
+                    <span class="label">Running<small>Built for speed</small></span>
+                </a>
+                <a class="category-card reveal" data-delay="1" href="products.html?category=basketball">
+                    <img src="https://images.unsplash.com/photo-1520256862855-398228c41684?w=500&q=80" alt="Basketball"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                    <div class="media-fallback"
+                        style="display:none; background:color-mix(in srgb, var(--accent-2) 20%, var(--surface-2)); font-size:3rem;">
+                        🏀</div>
+                    <span class="label">Basketball<small>Court ready</small></span>
+                </a>
+                <a class="category-card reveal" data-delay="2" href="products.html?category=lifestyle">
+                    <img src="https://images.unsplash.com/photo-1595341888016-a392ef81b7de?w=500&q=80" alt="Lifestyle"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                    <div class="media-fallback"
+                        style="display:none; background:color-mix(in srgb, #8a2be2 20%, var(--surface-2)); font-size:3rem;">
+                        👟</div>
+                    <span class="label">Lifestyle<small>Everyday fits</small></span>
+                </a>
+                <a class="category-card reveal" data-delay="3" href="products.html?category=skate">
+                    <img src="https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=500&q=80" alt="Skate"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                    <div class="media-fallback"
+                        style="display:none; background:color-mix(in srgb, #0f9d58 20%, var(--surface-2)); font-size:3rem;">
+                        🛹</div>
+                    <span class="label">Skate<small>Grip and grind</small></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- featured products -->
+    <section id="featured">
+        <div class="container">
+            <div class="section-head reveal">
+                <div>
+                    <span class="eyebrow-label">Trending</span>
+                    <h2>Featured drops</h2>
+                </div>
+                <a href="products.html" class="btn btn-outline">View all</a>
+            </div>
+            <div class="product-grid" id="featuredGrid"></div>
+        </div>
+    </section>
+
+    <!-- why us strip -->
+    <section style="padding-top:0">
+        <div class="container">
+            <div class="category-grid" style="grid-template-columns:repeat(4,1fr)">
+                <div class="reveal" style="text-align:center; padding:28px 16px;">
+                    <div style="font-size:2rem; margin-bottom:10px;">🚚</div>
+                    <h4 style="font-family:var(--font-display); margin-bottom:6px;">Free Shipping</h4>
+                    <p style="color:var(--text-dim); font-size:0.88rem;">On all orders over ₹2000</p>
+                </div>
+                <div class="reveal" data-delay="1" style="text-align:center; padding:28px 16px;">
+                    <div style="font-size:2rem; margin-bottom:10px;">↩️</div>
+                    <h4 style="font-family:var(--font-display); margin-bottom:6px;">Easy Returns</h4>
+                    <p style="color:var(--text-dim); font-size:0.88rem;">7-day hassle free return</p>
+                </div>
+                <div class="reveal" data-delay="2" style="text-align:center; padding:28px 16px;">
+                    <div style="font-size:2rem; margin-bottom:10px;">✅</div>
+                    <h4 style="font-family:var(--font-display); margin-bottom:6px;">100% Authentic</h4>
+                    <p style="color:var(--text-dim); font-size:0.88rem;">Verified brand partners</p>
+                </div>
+                <div class="reveal" data-delay="3" style="text-align:center; padding:28px 16px;">
+                    <div style="font-size:2rem; margin-bottom:10px;">💬</div>
+                    <h4 style="font-family:var(--font-display); margin-bottom:6px;">24/7 Support</h4>
+                    <p style="color:var(--text-dim); font-size:0.88rem;">We've got your back</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">STRYDE<span>.</span></a>
+                    <p>Your one-stop shop for premium sneakers from every major brand. Fresh kicks, fair prices.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="products.html">All Sneakers</a></li>
+                        <li><a href="products.html?category=running">Running</a></li>
+                        <li><a href="products.html?category=basketball">Basketball</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Help</h4>
+                    <ul>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Follow</h4>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+                                <circle cx="12" cy="12" r="4"></circle>
+                            </svg></a>
+                        <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                                <path
+                                    d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z">
+                                </path>
+                            </svg></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 STRYDE. All rights reserved.</span>
+                <span>Made for FSWD Term Work - 1 (160923733216)</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- product quick-view modal -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal-box" id="modalBox"></div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // show first 4 products on the landing page
+        document.getElementById("featuredGrid").innerHTML = PRODUCTS.slice(0, 4).map(renderProductCard).join("");
+        initScrollReveal(); // re-run since these cards were added after the initial page load
+    </script>
+</body>
+
+</html>

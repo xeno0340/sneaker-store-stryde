@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop All Sneakers - STRYDE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">STRYDE<span>.</span></a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html" class="active">Shop</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="payment.html">Checkout</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <span class="knob">🌙</span>
+                </button>
+                <div class="cart-dropdown">
+                    <button class="cart-link" aria-label="Cart" onclick="toggleMiniCart(event)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                        <span class="cart-badge">0</span>
+                    </button>
+                    <div class="mini-cart" id="miniCart"></div>
+                </div>
+                <button class="nav-toggle" id="navToggle" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section style="padding-bottom:0">
+        <div class="container">
+            <div class="section-head reveal">
+                <div>
+                    <span class="eyebrow-label">Full Collection</span>
+                    <h2>All Sneakers</h2>
+                </div>
+                <p id="resultCount">Showing 10 pairs</p>
+            </div>
+
+            <!-- filters -->
+            <div class="filter-bar">
+                <button class="filter-chip active" data-category="all">All</button>
+                <button class="filter-chip" data-category="running">Running</button>
+                <button class="filter-chip" data-category="basketball">Basketball</button>
+                <button class="filter-chip" data-category="lifestyle">Lifestyle</button>
+                <button class="filter-chip" data-category="skate">Skate</button>
+
+                <div class="filter-search">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="Search sneakers or brands...">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="padding-top:0">
+        <div class="container">
+            <div class="product-grid" id="productsGrid"></div>
+            <div class="results-empty" id="emptyState" style="display:none">
+                <h3>No sneakers match that search</h3>
+                <p>Try a different keyword or clear the filter.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">STRYDE<span>.</span></a>
+                    <p>Your one-stop shop for premium sneakers from every major brand. Fresh kicks, fair prices.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="products.html">All Sneakers</a></li>
+                        <li><a href="products.html?category=running">Running</a></li>
+                        <li><a href="products.html?category=basketball">Basketball</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Help</h4>
+                    <ul>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Follow</h4>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+                                <circle cx="12" cy="12" r="4"></circle>
+                            </svg></a>
+                        <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                                <path
+                                    d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z">
+                                </path>
+                            </svg></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 STRYDE. All rights reserved.</span>
+                <span>Made for TW-1 Full Stack Web Dev</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- product quick-view modal -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal-box" id="modalBox"></div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // page state
+        let activeCategory = new URLSearchParams(location.search).get("category") || "all";
+        let searchTerm = "";
+
+        function renderProducts() {
+            const filtered = PRODUCTS.filter(p => {
+                const matchesCategory = activeCategory === "all" || p.category === activeCategory;
+                const matchesSearch = (p.name + " " + p.brand).toLowerCase().includes(searchTerm.toLowerCase());
+                return matchesCategory && matchesSearch;
+            });
+
+            const grid = document.getElementById("productsGrid");
+            const empty = document.getElementById("emptyState");
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                empty.style.display = "block";
+            } else {
+                empty.style.display = "none";
+                grid.innerHTML = filtered.map(renderProductCard).join("");
+            }
+
+            document.getElementById("resultCount").textContent = `Showing ${filtered.length} pair${filtered.length !== 1 ? "s" : ""}`;
+            initScrollReveal();
+        }
+
+        // wire up filter chips
+        document.querySelectorAll(".filter-chip").forEach(chip => {
+            if (chip.dataset.category === activeCategory) chip.classList.add("active");
+            else chip.classList.remove("active");
+
+            chip.addEventListener("click", () => {
+                document.querySelectorAll(".filter-chip").forEach(c => c.classList.remove("active"));
+                chip.classList.add("active");
+                activeCategory = chip.dataset.category;
+                renderProducts();
+            });
+        });
+
+        // search box
+        document.getElementById("searchInput").addEventListener("input", (e) => {
+            searchTerm = e.target.value;
+            renderProducts();
+        });
+
+        renderProducts();
+    </script>
+</body>
+
+</html>
